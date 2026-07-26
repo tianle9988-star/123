@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台管理</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- 登录页 -->
+  <div class="login-wrap" id="login-page">
+    <div class="login-card">
+      <h2>后台管理</h2>
+      <div class="sub">默认密码 admin123，登录后请在「设置」中修改</div>
+      <form id="login-form">
+        <div class="form-group">
+          <label>管理员密码</label>
+          <input type="password" id="login-password" required autofocus>
+        </div>
+        <button type="submit" class="btn btn-block">登 录</button>
+      </form>
+      <br>
+      <div style="text-align:center"><a class="admin-link" href="/">← 返回商城</a></div>
+    </div>
+  </div>
+
+  <!-- 管理主界面 -->
+  <div class="admin-layout hidden" id="admin-page">
+    <aside class="admin-sidebar">
+      <div class="side-logo">🏪 店铺后台</div>
+      <nav>
+        <button data-tab="products" class="active">商品管理</button>
+        <button data-tab="orders">订单管理</button>
+        <button data-tab="settings">店铺设置</button>
+        <button id="back-to-shop">返回商城</button>
+        <button id="logout-btn">退出登录</button>
+      </nav>
+    </aside>
+
+    <main class="admin-main">
+      <!-- 商品管理 -->
+      <section id="tab-products">
+        <div class="admin-header">
+          <h2>商品管理</h2>
+          <button class="btn" id="add-product-btn">+ 上架新商品</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>图片</th>
+                <th>商品名称</th>
+                <th>分类</th>
+                <th>价格</th>
+                <th>库存</th>
+                <th>状态</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="product-tbody"></tbody>
+          </table>
+        </div>
+        <div class="empty-tip hidden" id="product-empty">还没有商品，点击右上角「上架新商品」开始吧</div>
+      </section>
+
+      <!-- 订单管理 -->
+      <section id="tab-orders" class="hidden">
+        <div class="admin-header">
+          <h2>订单管理</h2>
+          <button class="btn btn-outline btn-sm" id="refresh-orders-btn">刷新</button>
+        </div>
+        <div class="admin-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>订单号</th>
+                <th>商品</th>
+                <th>金额</th>
+                <th>收货信息</th>
+                <th>下单时间</th>
+                <th>状态</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="order-tbody"></tbody>
+          </table>
+        </div>
+        <div class="empty-tip hidden" id="order-empty">暂无订单</div>
+      </section>
+
+      <!-- 设置 -->
+      <section id="tab-settings" class="hidden">
+        <div class="admin-header"><h2>店铺设置</h2></div>
+        <div class="settings-card">
+          <h3>店铺名称</h3>
+          <form id="shopname-form">
+            <div class="form-group">
+              <input type="text" id="set-shopname" maxlength="50" required>
+            </div>
+            <button type="submit" class="btn">保存名称</button>
+          </form>
+        </div>
+        <div class="settings-card">
+          <h3>修改管理员密码</h3>
+          <form id="password-form">
+            <div class="form-group">
+              <label>新密码（至少 6 位）</label>
+              <input type="password" id="set-password" minlength="6" maxlength="100" required>
+            </div>
+            <div class="form-group">
+              <label>确认新密码</label>
+              <input type="password" id="set-password2" minlength="6" maxlength="100" required>
+            </div>
+            <button type="submit" class="btn">修改密码</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 商品编辑弹窗 -->
+  <div class="modal-mask hidden" id="product-modal">
+    <div class="modal">
+      <button class="modal-close" data-close="product-modal">×</button>
+      <h3 id="product-modal-title">上架新商品</h3>
+      <form id="product-form">
+        <div class="form-group">
+          <label>商品名称 *</label>
+          <input type="text" id="p-name" required maxlength="100">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>价格（元）*</label>
+            <input type="number" id="p-price" required min="0" step="0.01">
+          </div>
+          <div class="form-group">
+            <label>库存 *</label>
+            <input type="number" id="p-stock" required min="0" step="1">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>分类</label>
+          <input type="text" id="p-category" maxlength="50" placeholder="例如：服饰、数码、食品">
+        </div>
+        <div class="form-group">
+          <label>商品描述</label>
+          <textarea id="p-description" maxlength="2000"></textarea>
+        </div>
+        <div class="form-group">
+          <label>商品图片（jpg/png/gif/webp，最大 5MB）</label>
+          <input type="file" id="p-image" accept=".jpg,.jpeg,.png,.gif,.webp">
+          <img class="img-preview hidden" id="p-image-preview" alt="预览">
+        </div>
+        <div class="form-group">
+          <label>
+            <input type="checkbox" id="p-active" checked style="width:auto"> 立即上架
+          </label>
+        </div>
+        <button type="submit" class="btn btn-block" id="product-save-btn">保存</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>

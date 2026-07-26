@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的小店</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="/" class="logo" id="shop-name">我的小店</a>
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="搜索商品…">
+        <button id="search-btn">搜索</button>
+      </div>
+      <div class="topbar-spacer"></div>
+      <button class="cart-btn" id="cart-btn">
+        🛒 购物车
+        <span class="cart-count hidden" id="cart-count">0</span>
+      </button>
+      <a class="admin-link" href="/admin.html">后台管理</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="category-bar" id="category-bar"></div>
+    <div class="product-grid" id="product-grid"></div>
+    <div class="empty-tip hidden" id="empty-tip">暂无商品</div>
+  </main>
+
+  <!-- 商品详情弹窗 -->
+  <div class="modal-mask hidden" id="detail-modal">
+    <div class="modal">
+      <button class="modal-close" data-close="detail-modal">×</button>
+      <div class="detail-flex">
+        <img id="detail-img" src="" alt="">
+        <div class="detail-info">
+          <h3 id="detail-name"></h3>
+          <div class="price" id="detail-price"></div>
+          <div class="stock-hint" id="detail-stock"></div>
+          <p class="detail-desc" id="detail-desc"></p>
+          <div class="qty-row">
+            <button id="qty-minus">−</button>
+            <input type="number" id="qty-input" value="1" min="1">
+            <button id="qty-plus">+</button>
+          </div>
+          <button class="btn btn-block" id="detail-add-btn">加入购物车</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 购物车弹窗 -->
+  <div class="modal-mask hidden" id="cart-modal">
+    <div class="modal">
+      <button class="modal-close" data-close="cart-modal">×</button>
+      <h3>购物车</h3>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="empty-tip hidden" id="cart-empty">购物车是空的</div>
+      <div class="cart-total-row" id="cart-total-row">
+        <span>合计</span>
+        <span class="price" id="cart-total">0.00</span>
+      </div>
+      <button class="btn btn-block" id="checkout-btn">去结算</button>
+    </div>
+  </div>
+
+  <!-- 结算弹窗 -->
+  <div class="modal-mask hidden" id="checkout-modal">
+    <div class="modal">
+      <button class="modal-close" data-close="checkout-modal">×</button>
+      <h3>填写收货信息</h3>
+      <form id="checkout-form">
+        <div class="form-group">
+          <label>收货人姓名 *</label>
+          <input type="text" id="co-name" required maxlength="50">
+        </div>
+        <div class="form-group">
+          <label>联系电话 *</label>
+          <input type="tel" id="co-phone" required maxlength="30">
+        </div>
+        <div class="form-group">
+          <label>收货地址 *</label>
+          <textarea id="co-address" required maxlength="200"></textarea>
+        </div>
+        <div class="form-group">
+          <label>备注（可选）</label>
+          <input type="text" id="co-note" maxlength="200">
+        </div>
+        <div class="cart-total-row">
+          <span>应付合计</span>
+          <span class="price" id="checkout-total">0.00</span>
+        </div>
+        <br>
+        <button type="submit" class="btn btn-block" id="submit-order-btn">提交订单</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/js/store.js"></script>
+</body>
+</html>
